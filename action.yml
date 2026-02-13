@@ -1,0 +1,65 @@
+name: "Preview Control"
+description: "Create or destroy preview environments via branch-previewer API"
+author: "branch-previewer"
+inputs:
+  operation:
+    description: "Operation to run: create or destroy"
+    required: true
+  api_base_url:
+    description: "Base URL for the preview API, e.g. https://preview-api.example.com"
+    required: true
+  api_key:
+    description: "API key for X-API-Key header"
+    required: true
+  repo_slug:
+    description: "GitHub repository slug, e.g. owner/repo"
+    required: true
+  branch:
+    description: "Git branch name"
+    required: true
+  commit_sha:
+    description: "Commit SHA to deploy for create operation"
+    required: false
+  timeout_seconds:
+    description: "HTTP timeout for each request in seconds"
+    required: false
+    default: "900"
+  retry_count:
+    description: "Number of retries for transient failures"
+    required: false
+    default: "3"
+  retry_backoff_seconds:
+    description: "Base backoff seconds between retries"
+    required: false
+    default: "2"
+  ignore_missing_on_destroy:
+    description: "Treat 404 as success for destroy"
+    required: false
+    default: "true"
+outputs:
+  operation:
+    description: "Operation executed by the action"
+  repo_slug:
+    description: "Repository slug used in API call"
+  branch:
+    description: "Branch used in API call"
+  ip:
+    description: "Preview public IP for create"
+  droplet_id:
+    description: "Preview droplet id for create"
+  created:
+    description: "Whether preview was newly created"
+  exists:
+    description: "Whether preview exists after create"
+  expires_at:
+    description: "Unix expiration timestamp"
+  seconds_remaining:
+    description: "Seconds until preview expires"
+  destroyed:
+    description: "Whether destroy endpoint reported success"
+runs:
+  using: "docker"
+  image: "Dockerfile"
+branding:
+  icon: "cloud"
+  color: "blue"
