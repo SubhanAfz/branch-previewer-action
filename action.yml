@@ -17,6 +17,9 @@ inputs:
   branch:
     description: "Git branch name"
     required: true
+  pr_number:
+    description: "Pull request number for DNS hostname generation"
+    required: false
   commit_sha:
     description: "Commit SHA to deploy for create operation"
     required: false
@@ -45,6 +48,10 @@ outputs:
     description: "Branch used in API call"
   ip:
     description: "Preview public IP for create"
+  hostname:
+    description: "Preview hostname for create"
+  url:
+    description: "Preview URL for create"
   droplet_id:
     description: "Preview droplet id for create"
   created:

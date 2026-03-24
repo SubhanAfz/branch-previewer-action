@@ -26,6 +26,7 @@ jobs:
           api_key: ${{ secrets.PREVIEW_API_KEY }}
           repo_slug: ${{ github.repository }}
           branch: ${{ github.event.pull_request.head.ref }}
+          pr_number: ${{ github.event.pull_request.number }}
           commit_sha: ${{ github.event.pull_request.head.sha }}
           timeout_seconds: "900"
           retry_count: "3"
@@ -37,11 +38,13 @@ jobs:
           script: |
             const marker = "<!-- preview-environment-comment -->";
             const ip = `${{ steps.preview_create.outputs.ip || '' }}`.trim();
-            const previewUrl = ip ? `http://${ip}` : "N/A";
+            const hostname = `${{ steps.preview_create.outputs.hostname || '' }}`.trim();
+            const previewUrl = `${{ steps.preview_create.outputs.url || '' }}`.trim();
 
             const body = `${marker}
             ## Preview Environment
-            - **URL:** ${ip ? `[${previewUrl}](${previewUrl})` : "`N/A`"}
+            - **URL:** ${previewUrl ? `[${previewUrl}](${previewUrl})` : "`N/A`"}
+            - **Hostname:** \`${hostname || "N/A"}\`
             - **IP:** \`${ip || "N/A"}\`
             - **Droplet ID:** \`${{ steps.preview_create.outputs.droplet_id || 'N/A' }}\`
             - **Created:** \`${{ steps.preview_create.outputs.created || 'N/A' }}\`
@@ -107,4 +110,5 @@ jobs:
           api_key: ${{ secrets.PREVIEW_API_KEY }}
           repo_slug: ${{ github.repository }}
           branch: ${{ github.event.pull_request.head.ref }}
+          pr_number: ${{ github.event.pull_request.number }}
           commit_sha: ${{ github.event.pull_request.head.sha }}

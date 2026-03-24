@@ -147,6 +147,7 @@ def main() -> None:
     api_key = _get_input("api_key")
     repo_slug = _get_input("repo_slug")
     branch = _get_input("branch")
+    pr_number = _get_input("pr_number", required=False)
     commit_sha = _get_input("commit_sha", required=False)
 
     timeout_seconds = _to_int("timeout_seconds", _get_input("timeout_seconds"))
@@ -156,8 +157,13 @@ def main() -> None:
     )
     ignore_missing_on_destroy = _to_bool(_get_input("ignore_missing_on_destroy"))
 
-    if operation == "create" and not commit_sha:
-        _fail("Input 'commit_sha' is required when operation=create")
+    pr_number_value = 0
+    if operation == "create":
+        if not commit_sha:
+            _fail("Input 'commit_sha' is required when operation=create")
+        if not pr_number:
+            _fail("Input 'pr_number' is required when operation=create")
+        pr_number_value = _to_int("pr_number", pr_number)
 
     _write_output("operation", operation)
     _write_output("repo_slug", repo_slug)
@@ -175,6 +181,7 @@ def main() -> None:
                 "repo_slug": repo_slug,
                 "branch": branch,
                 "commit_sha": commit_sha,
+                "pr_number": pr_number_value,
             },
             retry_count=retry_count,
             retry_backoff_seconds=retry_backoff_seconds,
@@ -185,6 +192,8 @@ def main() -> None:
 
         for key in (
             "ip",
+            "hostname",
+            "url",
             "droplet_id",
             "created",
             "exists",
